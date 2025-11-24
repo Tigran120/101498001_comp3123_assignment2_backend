@@ -55,6 +55,7 @@ npm start
 ### Employees
 - `POST /api/employees` - Create employee (requires auth)
 - `GET /api/employees` - Get all employees (requires auth)
+- `GET /api/employees?search=term` - Search employees by name or email (requires auth)
 - `GET /api/employees/:id` - Get employee by ID (requires auth)
 - `PUT /api/employees/:id` - Update employee (requires auth)
 - `DELETE /api/employees/:id` - Delete employee (requires auth)
