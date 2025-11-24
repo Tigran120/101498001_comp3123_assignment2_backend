@@ -4,7 +4,6 @@ const { body, validationResult } = require('express-validator');
 const Employee = require('../models/Employee');
 const auth = require('../middleware/auth');
 
-// POST /api/employees - Create new employee
 router.post('/', auth, [
   body('firstName').notEmpty().withMessage('First name is required'),
   body('lastName').notEmpty().withMessage('Last name is required'),
@@ -18,7 +17,6 @@ router.post('/', auth, [
 
     const { firstName, lastName, email } = req.body;
 
-    // Check if employee with email already exists
     const existingEmployee = await Employee.findOne({ email });
     if (existingEmployee) {
       return res.status(400).json({ message: 'Employee with this email already exists' });
@@ -37,13 +35,11 @@ router.post('/', auth, [
   }
 });
 
-// GET /api/employees - Get all employees (with optional search)
 router.get('/', auth, async (req, res) => {
   try {
     const { search } = req.query;
     let query = {};
 
-    // If search parameter is provided, search across firstName, lastName, and email
     if (search && search.trim() !== '') {
       query = {
         $or: [
@@ -62,7 +58,6 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// GET /api/employees/:id - Get employee by ID
 router.get('/:id', auth, async (req, res) => {
   try {
     const employee = await Employee.findById(req.params.id);
@@ -78,7 +73,6 @@ router.get('/:id', auth, async (req, res) => {
   }
 });
 
-// PUT /api/employees/:id - Update employee
 router.put('/:id', auth, [
   body('firstName').notEmpty().withMessage('First name is required'),
   body('lastName').notEmpty().withMessage('Last name is required'),
@@ -97,7 +91,6 @@ router.put('/:id', auth, [
       return res.status(404).json({ message: 'Employee not found' });
     }
 
-    // Check if email is being changed and if it's already taken
     if (email !== employee.email) {
       const existingEmployee = await Employee.findOne({ email });
       if (existingEmployee) {
@@ -105,7 +98,6 @@ router.put('/:id', auth, [
       }
     }
 
-    // Update employee data
     employee.firstName = firstName;
     employee.lastName = lastName;
     employee.email = email;
@@ -122,7 +114,6 @@ router.put('/:id', auth, [
   }
 });
 
-// DELETE /api/employees/:id - Delete employee
 router.delete('/:id', auth, async (req, res) => {
   try {
     const employee = await Employee.findById(req.params.id);
